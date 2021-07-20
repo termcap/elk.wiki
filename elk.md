@@ -7,4 +7,4 @@
 
 > Elasticsearch cluster index unassigned and other errors
 > First and foremost check if your heap size is sane.
-https://www.elastic.co/blog/red-elasticsearch-cluster-panic-no-longer
+> https://www.elastic.co/blog/red-elasticsearch-cluster-panic-no-longer
