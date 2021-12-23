@@ -1,0 +1,34 @@
+1. go to the fleet page and follow the walkthrough<br>
+2. select the default server policy<br>
+3. generate the token<br>
+4. download and extract elastic-agent under /opt<br>
+5. generate the certificates for the fleet server <br>
+<pre>
+[root@es3 elasticsearch]# cat fleet-certs.yml
+ instances:
+   - name: fleet
+     dns:
+       - fleet
+       - localhost
+     ip:
+       - 127.0.0.1
+       - 172.31.34.8
+
+### Use the current CA used for elasticsearch and kibana
+[root@server]# bin/elasticsearch-certutil cert --silent --pem --ca-cert /certs/ca/ca.crt --ca-key /certs/ca/ca.key --in fleet-certs.yml -out /certs/fleet-certs.zip
+
+[root@server]## cd /opt/certs && unzip fleet-certs.zip && cd fleet-certs && ls
+fleet.crt fleet.key
+
+[root@server]## mkdir /opt/fleet-certs && cp /etc/elasticsearch/certs/ca.crt fleet.crt fleet.key /opt/fleet-certs  
+
+[root@server]# cd /opt/elastic-agent-xxxx
+[root@server]# ./elastic-agent install --url=https://172.31.34.8:8220 \
+  --fleet-server-es=https://192.168.10.1:9200 \
+  --fleet-server-service-token=AAEAAWVsYXN0aWMvZmxlZXQtc2VydmVyL3Rva2VuLTE2NDAyODU1MTUwMjk6OWtEZ1cyWFdSXzJ4dldWald3a0N0Zw \
+  --fleet-server-policy=499b5aa7-d214-5b5d-838b-3cd76469844e \
+  --certificate-authorities=/opt/elastic-certs/ca.crt \
+  --fleet-server-es-ca=/opt/elastic-certs/ca.crt \
+  --fleet-server-cert=/opt/elastic-certs/fleet.crt \
+  --fleet-server-cert-key=/opt/elastic-certs/fleet.key
+</pre>
