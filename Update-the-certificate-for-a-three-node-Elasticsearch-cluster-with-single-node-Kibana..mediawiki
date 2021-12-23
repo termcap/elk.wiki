@@ -85,5 +85,5 @@ There should be five directories here
 
 * One way to do so would be to stop Elasticsearch on each node, change the certificates and restart Elasticsearch, follow the same procedure with Kibana.
 
-The <i>ca.crt</i> needs to be imported on every node that is part of the Elastic SIEM fleet if certificates are updated for the Fleet server as well. 
+* The <i>ca.crt</i> needs to be imported on every node that is part of the Elastic SIEM fleet if certificates are updated for the Fleet server as well. 
 
