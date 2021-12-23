@@ -32,3 +32,5 @@ fleet.crt fleet.key
   --fleet-server-cert=/opt/elastic-certs/fleet.crt \
   --fleet-server-cert-key=/opt/elastic-certs/fleet.key
 </pre>
+
+* Specify the elasticsearch servers again in fleet settings
