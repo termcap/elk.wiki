@@ -1,12 +1,12 @@
 === The Setup ===
 
 ==== Three Elasticsearch nodes ====
-1. es1.org - 172.31.39.17 and a.a.a.a (Public IP)
-2. es2.org - 172.31.47.112 and b.b.b.b (Public IP)
-3. es3.org - 172.31.34.8 and c.c.c.c (Public IP)
+* es1.org - 172.31.39.17 and a.a.a.a (Public IP)<br>
+* es2.org - 172.31.47.112 and b.b.b.b (Public IP)<br>
+* es3.org - 172.31.34.8 and c.c.c.c (Public IP)<br>
 
 ==== One Kibana node co-located with es1 ====
-1. k1.org - 172.31.39.17 and x.x.x.x (Public IP)
+* k1.org - 172.31.39.17 and x.x.x.x (Public IP)
 
 ==== Create the instances.yml ====
 Create the instances.yml on one of the machines or the server where certificates are created/signed.
@@ -52,14 +52,14 @@ instances:
 
 ==== Create the certificates ====
 
-Create the certificates with the following Elasticsearch command, remember to use the --keep-ca-key options or the ca.key won't be preserved and it would be impossible to sign any future certificates with the same ca.crt in the event of adding a fleet server or adding more Elasticsearch data nodes
+Create the certificates with the following Elasticsearch command, remember to use the <i>--keep-ca-key</i> options or the <i>ca.key</i> won't be preserved and it would be impossible to sign any future certificates with the same ca.crt in the event of adding a fleet server or adding more Elasticsearch data nodes
 
 <pre>
 # /usr/share/elasticsearch/bin/elasticsearch-certutil cert --silent --pem --keep-ca-key --in instances.yml -out /certs/bundle.zip
 # cd /certs && unzip /certs/bundle.zip && ls
 </pre>
 
-There should be five directories here: ca, es1.org, es2.org, es3.org and k1.org
+There should be five directories here
 <pre>
 [root@es3 certs]# tree
 .
@@ -81,7 +81,7 @@ There should be five directories here: ca, es1.org, es2.org, es3.org and k1.org
 </pre>
 
 ==== Apply the certificates ====
-Once the certificates are updated they need to be moved to the appropriate locations as per elasticsearch.yml, kibana.yml and any other apps or software that sends data to Elasticsearch.
+Once the certificates are updated they need to be moved to the appropriate locations as per <i>elasticsearch.yml, kibana.yml</i> and any other apps or software that sends data to Elasticsearch.
 
-The ca.crt needs to be imported on every node that is part of the Elastic SIEM fleet if certificates are updated for the Fleet server as well. 
+The <i>ca.crt</i> needs to be imported on every node that is part of the Elastic SIEM fleet if certificates are updated for the Fleet server as well. 
 
