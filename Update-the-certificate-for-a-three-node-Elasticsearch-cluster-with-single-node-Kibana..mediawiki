@@ -1,11 +1,11 @@
-=== The Setup ===
+==== The Setup ====
 
-==== Three Elasticsearch nodes ====
+* Elasticsearch Nodes
 * es1.org - 172.31.39.17 and a.a.a.a (Public IP)<br>
 * es2.org - 172.31.47.112 and b.b.b.b (Public IP)<br>
-* es3.org - 172.31.34.8 and c.c.c.c (Public IP)<br>
+* es3.org - 172.31.34.8 and c.c.c.c (Public IP)<br><br>
 
-==== One Kibana node co-located with es1 ====
+*Kibana node
 * k1.org - 172.31.39.17 and x.x.x.x (Public IP)
 
 ==== Create the instances.yml ====
