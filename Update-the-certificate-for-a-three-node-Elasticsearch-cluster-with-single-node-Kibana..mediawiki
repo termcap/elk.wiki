@@ -1,4 +1,4 @@
-==== The Setup ====
+= The Setup =
 
 * Elasticsearch Nodes
 * es1.org - 172.31.39.17 and a.a.a.a (Public IP)<br>
@@ -8,7 +8,7 @@
 *Kibana node
 * k1.org - 172.31.39.17 and x.x.x.x (Public IP)
 
-==== Create the instances.yml ====
+= Create the instances.yml =
 Create the instances.yml on one of the machines or the server where certificates are created/signed.
 
 <pre>
@@ -50,7 +50,7 @@ instances:
       - x.x.x.x
 </pre>
 
-==== Create the certificates ====
+= Create the certificates =
 
 Create the certificates with the following Elasticsearch command, remember to use the <i>--keep-ca-key</i> options or the <i>ca.key</i> won't be preserved and it would be impossible to sign any future certificates with the same ca.crt in the event of adding a fleet server or adding more Elasticsearch data nodes
 
@@ -80,8 +80,10 @@ There should be five directories here
 │   └── k1.key
 </pre>
 
-==== Apply the certificates ====
-Once the certificates are updated they need to be moved to the appropriate locations as per <i>elasticsearch.yml, kibana.yml</i> and any other apps or software that sends data to Elasticsearch.
+= Apply the certificates =
+* Once the certificates are updated they need to be moved to the appropriate locations as per <i>elasticsearch.yml, kibana.yml</i> and any other apps or software that sends data to Elasticsearch.
+
+* One way to do so would be to stop Elasticsearch on each node, change the certificates and restart Elasticsearch, follow the same procedure with Kibana.
 
 The <i>ca.crt</i> needs to be imported on every node that is part of the Elastic SIEM fleet if certificates are updated for the Fleet server as well. 
 
