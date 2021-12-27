@@ -1,17 +1,149 @@
-https://medium.com/@remco_verhoef/when-everything-else-fails-cc8a27c679d0
+My Elasticsearch cluster went RED with the following health status and allocation explanation<br> 
 
-Find each stale and corrupt index with <i>_cluster/allocation/explain?pretty</i> and <i>_cat/shards?v</i> API calls and then manually allocate each stale or corrupt index on a node, accepting that it could lead to data loss.<br>
+<pre>
+# curl -k --user elastic:12345678 'https://localhost:9200/_cluster/health?pretty'
+{
+  "cluster_name" : "mtops",
+  "status" : "red",
+  "timed_out" : false,
+  "number_of_nodes" : 4,
+  "number_of_data_nodes" : 4,
+  "active_primary_shards" : 110,
+  "active_shards" : 220,
+  "relocating_shards" : 0,
+  "initializing_shards" : 0,
+  "unassigned_shards" : 2,
+  "delayed_unassigned_shards" : 0,
+  "number_of_pending_tasks" : 0,
+  "number_of_in_flight_fetch" : 0,
+  "task_max_waiting_in_queue_millis" : 0,
+  "active_shards_percent_as_number" : 99.09909909909909
+}
+</pre>
+
+<pre>
+# curl -k --user elastic:12345678 'https://localhost:9200/_cluster/allocation/explain?pretty'
+{
+  "note" : "No shard was specified in the explain API request, so this response explains a randomly chosen unassigned shard. There may be other unassigned shards in this cluster which cannot be assigned for different reasons. It may not be possible to assign this shard until one of the other shards is assigned correctly. To explain the allocation of other shards (whether assigned or unassigned) you must specify the target shard in the request to this API.",
+  "index" : ".ds-metrics-system.memory-default-2021.12.23-000001",
+  "shard" : 0,
+  "primary" : true,
+  "current_state" : "unassigned",
+  "unassigned_info" : {
+    "reason" : "CLUSTER_RECOVERED",
+    "at" : "2021-12-27T17:36:27.587Z",
+    "last_allocation_status" : "no_valid_shard_copy"
+  },
+  "can_allocate" : "no_valid_shard_copy",
+  "allocate_explanation" : "cannot allocate because all found copies of the shard are either stale or corrupt",
+  "node_allocation_decisions" : [
+    {
+      "node_id" : "4vpaGtKMS_WENkc5lJlOfw",
+      "node_name" : "es2",
+      "transport_address" : "172.31.32.140:9300",
+      "node_attributes" : {
+        "ml.machine_memory" : "4111122432",
+        "ml.max_open_jobs" : "512",
+        "xpack.installed" : "true",
+        "ml.max_jvm_size" : "2055208960",
+        "transform.node" : "true"
+      },
+      "node_decision" : "no",
+      "store" : {
+        "in_sync" : false,
+        "allocation_id" : "B7TiFBSgQcqMLznkp0DP_A"
+      }
+    },
+    {
+      "node_id" : "JCZ5KpsiRvOn95wk3iJTcA",
+      "node_name" : "es1",
+      "transport_address" : "172.31.40.32:9300",
+      "node_attributes" : {
+        "ml.machine_memory" : "4111122432",
+        "ml.max_open_jobs" : "512",
+        "xpack.installed" : "true",
+        "ml.max_jvm_size" : "2055208960",
+        "transform.node" : "true"
+      },
+      "node_decision" : "no",
+      "store" : {
+        "found" : false
+      }
+    },
+    {
+      "node_id" : "jFRC4HSWRj22IG072owvhQ",
+      "node_name" : "es4",
+      "transport_address" : "172.31.35.96:9300",
+      "node_attributes" : {
+        "ml.machine_memory" : "4111122432",
+        "ml.max_open_jobs" : "512",
+        "xpack.installed" : "true",
+        "ml.max_jvm_size" : "2055208960",
+        "transform.node" : "true"
+      },
+      "node_decision" : "no",
+      "store" : {
+        "found" : false
+      }
+    },
+    {
+      "node_id" : "jNxbsU-hRY6UmKn0o6sqLg",
+      "node_name" : "es3",
+      "transport_address" : "172.31.33.46:9300",
+      "node_attributes" : {
+        "ml.machine_memory" : "4111122432",
+        "ml.max_open_jobs" : "512",
+        "xpack.installed" : "true",
+        "ml.max_jvm_size" : "2055208960",
+        "transform.node" : "true"
+      },
+      "node_decision" : "no",
+      "store" : {
+        "found" : false
+      }
+    }
+  ]
+}
+</pre>
+
+The situation was rescued with the solution listed here: https://medium.com/@remco_verhoef/when-everything-else-fails-cc8a27c679d0
+
+Briefly, Find each stale and corrupt index with <i>_cluster/allocation/explain?pretty</i> and <i>_cat/shards?v</i> API calls and then manually allocate each stale or corrupt index on a node, accepting that it could lead to data loss.<br>
+
 
 <pre>
 curl -k --user elastic:12345678 -H 'Content-Type: application/json' 'https://localhost:9200/_cluster/reroute?pretty' -d '{
     "commands" : [ {
         "allocate_stale_primary" :
             {
-              "index" : ".ds-metrics-linux.network_summary-default-2021.12.23-000001", "shard" : 0,
+              "index" : ".ds-metrics-system.memory-default-2021.12.23-000001", "shard" : 0,
               "node" : "es2",
               "accept_data_loss" : true
             }
         }
     ]
 }'
+</pre>
+
+Finally the cluster went back to GREEN</br>
+
+<pre>
+# curl -k --user elastic:12345678 'https://localhost:9200/_cluster/health?pretty'
+{
+  "cluster_name" : "efcaa",
+  "status" : "green",
+  "timed_out" : false,
+  "number_of_nodes" : 4,
+  "number_of_data_nodes" : 4,
+  "active_primary_shards" : 111,
+  "active_shards" : 222,
+  "relocating_shards" : 2,
+  "initializing_shards" : 0,
+  "unassigned_shards" : 0,
+  "delayed_unassigned_shards" : 0,
+  "number_of_pending_tasks" : 0,
+  "number_of_in_flight_fetch" : 0,
+  "task_max_waiting_in_queue_millis" : 0,
+  "active_shards_percent_as_number" : 100.0
+}
 </pre>
