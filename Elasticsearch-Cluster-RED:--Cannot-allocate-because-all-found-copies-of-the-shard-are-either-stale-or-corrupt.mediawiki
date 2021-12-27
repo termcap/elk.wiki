@@ -1,6 +1,6 @@
 https://medium.com/@remco_verhoef/when-everything-else-fails-cc8a27c679d0
 
-Find each stale and corrupt index with <i>_cluster/allocation/explain?pretty</i> and <i>_cat/shards?v</i> API calls and then manually allocate each index accepting that it could lead to data loss.
+Find each stale and corrupt index with <i>_cluster/allocation/explain?pretty</i> and <i>_cat/shards?v</i> API calls and then manually allocate each stale or corrupt index on a node, accepting that it could lead to data loss.<br>
 
 <pre>
 curl -k --user elastic:12345678 -H 'Content-Type: application/json' 'https://localhost:9200/_cluster/reroute?pretty' -d '{
