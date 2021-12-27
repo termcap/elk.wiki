@@ -1,0 +1,17 @@
+https://medium.com/@remco_verhoef/when-everything-else-fails-cc8a27c679d0
+
+Find each stale and corrupt index with _cluster/allocation/explain and _cat/shards?v API calls and then manually allocate each index accepting that it could lead to data loss.
+
+<pre>
+curl -k --user elastic:12345678 -H 'Content-Type: application/json' 'https://localhost:9200/_cluster/reroute?pretty' -d '{
+    "commands" : [ {
+        "allocate_stale_primary" :
+            {
+              "index" : ".ds-metrics-linux.network_summary-default-2021.12.23-000001", "shard" : 0,
+              "node" : "es2",
+              "accept_data_loss" : true
+            }
+        }
+    ]
+}'
+</pre>
