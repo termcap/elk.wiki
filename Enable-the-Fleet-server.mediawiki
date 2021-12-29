@@ -34,3 +34,4 @@ fleet.crt fleet.key
 </pre>
 
 * Specify the elasticsearch servers again in fleet settings if more than one elasticsearch server
+* Remember to trust the ca.crt of elasticsearch with the update-ca-trust else no data will be sent to elasticsearch
