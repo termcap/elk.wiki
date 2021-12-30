@@ -1,0 +1,9 @@
+1. Set <i>vm.swappiness = 1 </i> in sysctl.conf <br>
+This will boost performance as it will stop the OS from swapping out the JVM heap, swapping can cause the node to respond very slowly infact even disconnect from the cluster. <br><br>
+
+2. Set the max number of open file descriptors to 65535 or greater. Running out of file descriptors can cause data loss, for RPM systems this is already set.<br><br>
+
+3. Set <i>vm.max_map_count=262144</i> in sysctl.conf <br>
+Elasticsearch uses mmapfs directory to store indices and running out of mmap memory can cause out of memory exception.<br><br>
+
+4. Set the number of threads that elasticsearch can create to 4096 via ulimits, for systemd versions this setting is automatically configured.<br><br>
