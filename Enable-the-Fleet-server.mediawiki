@@ -37,3 +37,4 @@ fleet.crt fleet.key
 * Specify the elasticsearch servers again in fleet settings if more than one elasticsearch server
 * Remember to trust the ca.crt of elasticsearch with the update-ca-trust else no data will be sent to elasticsearch
 * Check out /opt/elastic-agent-7.16.2-linux-x86_64/data/elastic-agent-3c518f/logs/default for fleet server logs errors
+* check out /opt/Elastic/Agent/data/elastic-agent-3c518f/logs/default post installation
