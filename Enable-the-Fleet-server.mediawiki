@@ -31,7 +31,7 @@ fleet.crt fleet.key
   --fleet-server-es-ca=/opt/elastic-certs/ca.crt \
   --fleet-server-cert=/opt/elastic-certs/fleet.crt \
   --fleet-server-cert-key=/opt/elastic-certs/fleet.key
--- ENROLMENT TOKEN OPTION TOO
+  --enrollment-token=<Enrollment-key-of-default-policy>
 </pre>
 
 * Specify the elasticsearch servers again in fleet settings if more than one elasticsearch server
