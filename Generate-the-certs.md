@@ -1,0 +1,1 @@
+./elasticsearch-certutil ca --pem --out /opt/certs/elk-ca.zip
