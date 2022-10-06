@@ -2,7 +2,7 @@ Exclude some process from being logged:
 https://linux-audit.redhat.narkive.com/K1hn1ZZp/excluding-few-executable-from-audit-rules-in-redhat6-5
 https://access.redhat.com/solutions/2482361
 
-check and load rules: autogenrules --check then autogenrules --load
+check and load rules: augenrules --check then augenrules --load
 
 list currently running audit rules: auditctl -l
 
