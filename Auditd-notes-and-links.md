@@ -10,3 +10,5 @@ Query audit data with ausearch https://www.tecmint.com/query-audit-logs-using-au
 
 Live logs for audit.log: tail -f /var/log/audit/audit.log | ausearch -i
 
+Delete all rules from memory (all rules will reload on reboot): auditctl -D
+
