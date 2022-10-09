@@ -1,3 +1,4 @@
 https://www.elastic.co/blog/a-practical-introduction-to-logstash
 <br>https://github.com/trickest/cve
 <br>https://www.elastic.co/security-labs/
+<br>https://www.elastic.co/guide/en/fleet/8.4/data-streams.html#data-streams-pipelines <- Ingest pipeline setup with integrations
