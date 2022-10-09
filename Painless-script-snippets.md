@@ -1,1 +1,1 @@
-<p>ctx?.message =~ /postfix\/smtp\[\d+\]/ && !(ctx?.smtp.relay =~  /\d+\.\d+\.\d+.\d+/)</p>
+<p>ctx?.message =~ /postfix\/smtp\[\d+\]/ && !(ctx?.smtp.relay =~  /\d+\.\d+\.\d+.\d+/) <- notice how the logic has been inverted for the second condition</p>
