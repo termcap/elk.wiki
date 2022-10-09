@@ -1,0 +1,1 @@
+<p>ctx?.message =~ /postfix\/smtp\[\d+\]/ && !(ctx?.smtp.relay =~  /\d+\.\d+\.\d+.\d+/)</p>
