@@ -7,5 +7,5 @@
 
 * <b>Problem: The message field is not searchable. </b>
 
-Symptoms could include that the document is not visible in discover as the string being searched is in the message field that has the incorrect field type.
-solution: The message field needs to be mapped as message -> other -> match_only_text
+<pre>Symptoms could include that the document is not visible in discover as the string being searched is in the message field that has the incorrect field type.
+solution: The message field needs to be mapped as message -> other -> match_only_text. Post the change, remember to rollover the index</pre>
