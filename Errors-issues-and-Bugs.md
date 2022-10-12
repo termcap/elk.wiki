@@ -5,5 +5,5 @@
 
 
 
-*<b>Problem: The message field is not searchable </b><br>
+* <b>Problem: The message field is not searchable </b><br>
 solution: The message field needs to be mapped as message -> other -> match_only_text
