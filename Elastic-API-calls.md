@@ -1,10 +1,23 @@
-* List index mappings for an index 
-<br>GET logs-udp.generic-default/_mapping/field/smtp.id <- specific fields
-<br>GET logs-udp.generic-default/_mapping <- all fields
+* List index mappings for an index   
+GET logs-udp.generic-default/_mapping/field/smtp.id <- specific fields   
+GET logs-udp.generic-default/_mapping <- all fields   
 
 * List if a field exists in a index pattern and what are its mapping types ? 
-<br>GET logs-\*/_field_caps?fields=process.name
-<br>GET logs-\*/_field_caps?fields=process.pid
+GET logs-\*/_field_caps?fields=process.name   
+GET logs-\*/_field_caps?fields=process.pid   
 
-* Delete events from elastic
-<br>DELETE /.ds-logs-system.security-default-2022.12.05-000003/_doc/16Gp5oQBx9BH7qG_qSiH
+* Delete events from elastic   
+DELETE /.ds-logs-system.security-default-2022.12.05-000003/_doc/16Gp5oQBx9BH7qG_qSiH   
+
+* Query for file hash field within an index. Ref: [StackOverflow](https://stackoverflow.com/questions/54535171/elasticsearch-query-on-indexes-whose-name-is-matching-a-certain-pattern)
+
+```
+GET /.ds-logs-windows.sysmon_operational-default-*/_search 
+{  
+  "query": {
+    "match": {      
+      "file.hash.md5": "b5a9e66d74744b0a2c9116ab3850bff2"
+     }  
+   }
+}
+```
