@@ -27,3 +27,17 @@ GET /.ds-logs-windows.sysmon_operational-default-*/_search
    }
 }
 ```
+
+* Query for file hash field within an index pattern.
+
+```
+GET logs-*/_search 
+{
+  "query": {
+    "match": {
+      "file.hash.md5": "b5a9e66d74744b0a2c9116ab3850bff2"
+    }
+  }
+}
+```
+
